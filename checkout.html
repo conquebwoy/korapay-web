@@ -4,8 +4,18 @@
 <span class="brand"><span class="brand-mark">K</span>KoraPay</span>
 <h1 id="amount">Checkout</h1><p class="muted" id="email"></p>
 <form id="pay" hidden>
-<div class="field"><label>Payment method</label><select name="paymentMethod"><option value="MTN_MOMO">MTN Mobile Money</option><option value="TELECEL_CASH">Telecel Cash</option><option value="AT_MONEY">AT Money</option><option value="BANK_CARD">Bank card (simulation)</option></select></div>
-<div class="field"><label>Test outcome</label><select name="outcome"><option value="SUCCESS">Successful</option><option value="FAILED">Failed</option><option value="CANCELLED">Cancelled</option></select></div>
+<div class="field"><label>Payment method</label><select name="paymentMethod"><option value="MTN_MOMO">MTN Mobile Money</option><option value="TELECEL_CASH">Telecel Cash</option><option value="AT_MONEY">AT Money</option></select></div>
+<div class="field">
+    <label for="mobile_number">Mobile Money Number</label>
+    <input
+        type="tel"
+        id="mobile_number"
+        name="mobile_number"
+        placeholder="0241234567"
+        maxlength="10"
+        required
+    >
+</div>
 <button class="btn btn-primary wide">Pay (test)</button></form>
 <p class="notice" id="msg" role="status">Loading…</p>
 <p class="subtle">TEST MODE · No real money moves</p>
