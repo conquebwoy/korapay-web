@@ -3,6 +3,48 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KoraPay | Payment infrastructure sandbox</title><link rel="stylesheet" href="assets/css/korapay.css">
+
+<style>
+/* Keep the Log in action visible beside Create account, including on phones. */
+.nav .nav-links .nav-login {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d7deea;
+  border-radius: 12px;
+  color: #17233b;
+  background: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+@media (max-width: 600px) {
+  .nav {
+    gap: 0.5rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .nav .nav-links > a:not(.nav-login):not(.btn-primary) {
+    display: none;
+  }
+  .nav .nav-links .nav-login {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.9rem;
+  }
+  .nav .nav-links .btn-primary {
+    padding: 0.65rem 0.85rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+}
+</style>
+
 </head>
 <body>
 <nav class="nav"><a class="brand" href="index.html"><span class="brand-mark">K</span>KoraPay</a>
