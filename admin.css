@@ -53,3 +53,70 @@ html,body{max-width:100%;overflow-x:hidden}
   body.nav-drawer-open{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.admin-sidebar{transition:none}}
+
+/* Mobile width containment: keep wide dashboard content inside the viewport. */
+@media (max-width: 850px) {
+  .admin-page {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .admin-main,
+  .admin-section,
+  .section-heading,
+  .section-heading > div,
+  .admin-panel,
+  .admin-settings-grid,
+  .admin-settings-grid > .admin-panel {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .admin-settings-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .admin-panel {
+    padding: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-panel form,
+  .admin-panel form label,
+  .admin-panel form input {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .admin-panel form .subtle,
+  .section-heading p,
+  .admin-top p {
+    overflow-wrap: anywhere;
+  }
+
+  .admin-table-wrap {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-table {
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .table-tools,
+  .table-tools input,
+  .table-tools select {
+    max-width: 100%;
+    min-width: 0;
+  }
+}

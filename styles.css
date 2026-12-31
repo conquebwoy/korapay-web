@@ -47,3 +47,52 @@ html,body{max-width:100%;overflow-x:hidden}
   body.nav-drawer-open{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
+
+/* Mobile width containment: prevent dashboard cards from widening the page. */
+@media (max-width: 850px) {
+  .app-shell {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .main,
+  .topbar,
+  .welcome,
+  .stats,
+  .stat,
+  .panel,
+  .payment-form,
+  .payment-form label {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .welcome > *,
+  .panel-heading > *,
+  .topbar > * {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .payment-form input,
+  .payment-form select {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .table-wrap {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table-wrap table {
+    width: max-content;
+    min-width: 100%;
+  }
+}
