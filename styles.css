@@ -20,3 +20,30 @@
 
 /* Touch screens: a tapped item must not stay highlighted after the active item changes */
 @media(hover:none){.sidebar nav a:not(.active):hover{background:transparent;color:#b8c4d8}}
+
+
+/* Mobile navigation drawer: desktop sidebar styling above remains unchanged. */
+html,body{max-width:100%;overflow-x:hidden}
+.mobile-nav-bar,.mobile-menu-close{display:none}
+@media(max-width:850px){
+  .mobile-nav-bar{position:sticky;top:0;z-index:900;display:flex;align-items:center;gap:12px;height:58px;padding:0 15px;background:#fff;border-bottom:1px solid var(--line)}
+  .mobile-menu-toggle{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:9px;background:#edf3ff;color:var(--navy);font-size:25px;line-height:1;cursor:pointer}
+  .mobile-brand{display:flex;align-items:center;gap:9px;color:var(--navy);text-decoration:none;font:800 19px Manrope}
+  .mobile-brand .brand-mark{width:30px;height:30px;flex:0 0 30px}
+  .sidebar{inset:0 auto 0 0;width:min(290px,84vw);height:100vh;height:100dvh;padding:25px 20px;gap:25px;overflow-y:auto;overflow-x:hidden;z-index:1001;transform:translateX(-105%);transition:transform .28s ease;box-shadow:12px 0 35px #07132930}
+  .sidebar.is-open{transform:translateX(0)}
+  .sidebar .brand{font-size:20px;gap:9px}
+  .sidebar .brand-mark{width:34px;height:34px;flex-basis:34px}
+  .mode-pill{font-size:10px;padding:8px 10px}
+  .sidebar nav{gap:7px}
+  .sidebar nav a{font-size:14px;padding:12px;overflow-wrap:normal}
+  .sidebar .ghost{font-size:13px;padding:11px 13px}
+  .mobile-menu-close{display:grid;place-items:center;position:absolute;right:13px;top:13px;width:38px;height:38px;border:0;border-radius:8px;background:#ffffff18;color:#fff;font-size:29px;line-height:1;cursor:pointer}
+  .mobile-nav-overlay{position:fixed;inset:0;z-index:1000;background:rgba(5,13,28,.58)}
+  .main{margin-left:0;width:100%;max-width:none;padding:20px 14px;min-width:0}
+  .topbar{align-items:flex-start;flex-direction:row;flex-wrap:wrap;gap:10px}
+  .stats{grid-template-columns:1fr}
+  .payment-form{grid-template-columns:1fr}
+  body.nav-drawer-open{overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
