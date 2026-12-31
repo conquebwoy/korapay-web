@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkout | KoraPay</title><link rel="stylesheet" href="assets/css/korapay.css"><script src="config.js"></script></head>
+<body><div class="auth-wrap"><section class="auth-card">
+<span class="brand"><span class="brand-mark">K</span>KoraPay</span>
+<h1 id="amount">Checkout</h1><p class="muted" id="email"></p>
+<form id="pay" hidden>
+<div class="field"><label>Payment method</label><select name="paymentMethod"><option value="MTN_MOMO">MTN Mobile Money</option><option value="TELECEL_CASH">Telecel Cash</option><option value="AT_MONEY">AT Money</option><option value="BANK_CARD">Bank card (simulation)</option></select></div>
+<div class="field"><label>Test outcome</label><select name="outcome"><option value="SUCCESS">Successful</option><option value="FAILED">Failed</option><option value="CANCELLED">Cancelled</option></select></div>
+<button class="btn btn-primary wide">Pay (test)</button></form>
+<p class="notice" id="msg" role="status">Loading…</p>
+<p class="subtle">TEST MODE · No real money moves</p>
+</section></div>
+<script>
+const ref=new URLSearchParams(location.search).get('reference')||'';
+const url=window.KORAPAY_API+'/api/checkout/'+encodeURIComponent(ref);
+const $=id=>document.getElementById(id);
+async function call(options){const r=await fetch(url,options);if(!r.ok)throw new Error('This payment could not be processed.');return r.json()}
+function show(d){
+  $('amount').textContent='GHS '+Number(d.amount).toFixed(2);$('email').textContent=d.email;
+  $('pay').hidden=d.status!=='PENDING';$('msg').textContent=d.status==='PENDING'?'':'Payment status: '+d.status;
+}
+$('pay').onsubmit=async e=>{
+  e.preventDefault();const button=e.target.querySelector('button');button.disabled=true;
+  try{
+    const d=await call({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});
+    show(d);
+    if(/^https?:/i.test(d.callbackUrl)){const back=new URL(d.callbackUrl);back.searchParams.set('reference',d.reference);location.href=back}
+  }catch(err){$('msg').textContent=err.message;button.disabled=false}
+};
+call().then(show).catch(err=>{$('msg').textContent=err.message});
+</script></body></html>

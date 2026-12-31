@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Log in | KoraPay</title><link rel="stylesheet" href="assets/css/korapay.css"><script src="config.js"></script></head>
+<body><div class="auth-wrap"><section class="auth-card"><a class="brand" href="index.html"><span class="brand-mark">K</span>KoraPay</a><h1>Welcome back</h1><p class="muted">Sign in to your KoraPay prototype workspace.</p>
+<form id="loginForm"><div class="field"><label>Email address</label><input id="email" type="email" required autocomplete="username"></div><div class="field"><label>Password</label><div style="position:relative"><input style="width:100%;padding-right:46px" id="password" type="password" required autocomplete="current-password"><button type="button" id="togglePassword" aria-label="Show password" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:38px;height:38px;border:0;background:none;color:#68758a;cursor:pointer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16" style="display:none"/></svg></button></div></div><button class="btn btn-primary wide" type="submit">Sign in</button><p id="message" class="notice" role="status"></p></form><div class="auth-foot">New to KoraPay? <a href="register.html">Create an account</a></div><p class="subtle">TEST MODE · Prototype only</p></section></div>
+<script>
+const API=window.KORAPAY_API;
+document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('message');m.textContent='Signing in...';
+try{const r=await fetch(API+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email.value.trim(),password:password.value})});const d=await r.json();if(!r.ok)throw new Error(d.message||'Unable to sign in');sessionStorage.setItem('korapay_token',d.token);sessionStorage.setItem('korapay_user',JSON.stringify(d.user));location.href='dashboard.html';}catch(err){m.textContent=err.message||'Connection failed. Check that the API is running.';}});
+</script><script>
+// Show or hide the password
+document.getElementById('togglePassword').addEventListener('click',function(){
+    const input=document.getElementById('password');
+    const show=input.type==='password';
+    input.type=show?'text':'password';
+    this.setAttribute('aria-label',show?'Hide password':'Show password');
+    this.querySelector('.slash').style.display=show?'':'none';
+});
+</script>
+</body></html>
