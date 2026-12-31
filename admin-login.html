@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin sign in | KoraPay</title><link rel="stylesheet" href="assets/css/korapay.css"><link rel="stylesheet" href="admin.css"><script src="config.js"></script></head>
+<body class="admin-auth-page"><main class="admin-auth-card"><a class="brand" href="index.html"><span class="brand-mark">K</span>KoraPay</a><div class="admin-lock">ADMINISTRATOR ACCESS</div><h1>Sign in to Admin</h1><p class="muted">Authorized KoraPay administrators only.</p>
+<form id="adminLogin"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button class="btn btn-primary wide" type="submit">Sign in securely</button><p id="loginMessage" role="status"></p></form><a class="admin-back" href="login.html">Customer sign in</a><p class="subtle">KoraPay administration · TEST MODE</p></main><script>
+const API=window.KORAPAY_API;
+document.getElementById('adminLogin').addEventListener('submit',async e=>{
+ e.preventDefault();const message=document.getElementById('loginMessage');message.textContent='Verifying administrator…';
+ try{const response=await fetch(API+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value})});
+ const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.message||'Sign-in failed.');
+ if(!data.user||data.user.role!=='ADMIN')throw new Error('This account does not have administrator access.');
+ sessionStorage.setItem('korapay_token',data.token);sessionStorage.setItem('korapay_user',JSON.stringify(data.user));location.href='admin.html';
+ }catch(error){message.textContent=error.message;}
+});
+</script></body></html>

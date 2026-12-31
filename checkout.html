@@ -3,15 +3,10 @@
 <body><div class="auth-wrap"><section class="auth-card">
 <span class="brand"><span class="brand-mark">K</span>KoraPay</span>
 <h1 id="amount">Checkout</h1><p class="muted" id="email"></p>
-<div id="choose" hidden><p class="muted">Choose how to pay</p>
-<button type="button" data-kind="momo" style="display:block;width:100%;margin-bottom:10px;padding:15px;text-align:left;border:1px solid #dbe1ec;border-radius:10px;background:#fff;color:#18233a;font:inherit;font-weight:700;cursor:pointer">📱 Mobile Money</button>
-<button type="button" data-kind="bank" style="display:block;width:100%;margin-bottom:10px;padding:15px;text-align:left;border:1px solid #dbe1ec;border-radius:10px;background:#fff;color:#18233a;font:inherit;font-weight:700;cursor:pointer">🏦 Bank debit</button></div>
 <form id="pay" hidden>
-<button type="button" id="back" class="subtle" style="border:0;background:none;padding:0;cursor:pointer">← Change payment option</button>
-<div class="field"><label for="provider" id="provider-label"></label><select id="provider"></select></div>
-<div class="field"><label for="number" id="number-label"></label><input id="number" inputmode="numeric" required></div>
-<div class="field"><label for="outcome">Test outcome</label><select id="outcome"><option value="SUCCESS">Successful</option><option value="FAILED">Failed</option><option value="CANCELLED">Cancelled</option></select></div>
-<button class="btn btn-primary wide" id="submit">Pay (test)</button></form>
+<div class="field"><label>Payment method</label><select name="paymentMethod"><option value="MTN_MOMO">MTN Mobile Money</option><option value="TELECEL_CASH">Telecel Cash</option><option value="AT_MONEY">AT Money</option><option value="BANK_CARD">Bank card (simulation)</option></select></div>
+<div class="field"><label>Test outcome</label><select name="outcome"><option value="SUCCESS">Successful</option><option value="FAILED">Failed</option><option value="CANCELLED">Cancelled</option></select></div>
+<button class="btn btn-primary wide">Pay (test)</button></form>
 <p class="notice" id="msg" role="status">Loading…</p>
 <p class="subtle">TEST MODE · No real money moves</p>
 </section></div>
@@ -20,36 +15,17 @@ const ref=new URLSearchParams(location.search).get('reference')||'';
 const url=window.KORAPAY_API+'/api/checkout/'+encodeURIComponent(ref);
 const $=id=>document.getElementById(id);
 async function call(options){const r=await fetch(url,options);if(!r.ok)throw new Error('This payment could not be processed.');return r.json()}
-// Each mobile network: payment method and number prefixes
-const networks={'MTN Mobile Money':['MTN_MOMO',['024','054','055','059']],'Telecel Cash':['TELECEL_CASH',['020','050']],'AT Money':['AT_MONEY',['026','027','056','057']]};
-const banks=['Test Bank Ghana','KoraPay Demo Bank'];
-let kind='momo';
 function show(d){
   $('amount').textContent='GHS '+Number(d.amount).toFixed(2);$('email').textContent=d.email;
-  $('choose').hidden=d.status!=='PENDING';$('pay').hidden=true;
-  $('msg').textContent=d.status==='PENDING'?'':'Payment status: '+d.status;
+  $('pay').hidden=d.status!=='PENDING';$('msg').textContent=d.status==='PENDING'?'':'Payment status: '+d.status;
 }
-document.querySelectorAll('[data-kind]').forEach(button=>button.onclick=()=>{
-  kind=button.dataset.kind;const momo=kind==='momo';
-  $('provider-label').textContent=momo?'Network':'Bank';
-  $('number-label').textContent=momo?'Phone number':'Account number';
-  $('provider').replaceChildren(...(momo?Object.keys(networks):banks).map(n=>new Option(n)));
-  $('number').value='';$('number').placeholder=momo?'0241234567':'10 digits';$('msg').textContent='';
-  $('choose').hidden=true;$('pay').hidden=false;
-});
-$('back').onclick=()=>{$('pay').hidden=true;$('choose').hidden=false;$('msg').textContent=''};
-$('provider').onchange=()=>{$('number').value=''};
 $('pay').onsubmit=async e=>{
-  e.preventDefault();
-  const momo=kind==='momo',value=$('number').value.replace(/\s/g,'');
-  const valid=momo?value.length===10&&networks[$('provider').value][1].some(p=>value.startsWith(p))&&/^\d+$/.test(value):/^\d{10}$/.test(value);
-  if(!valid){$('msg').textContent=momo?'Enter a 10-digit number for the selected network.':'Enter a 10-digit account number.';return}
-  $('submit').disabled=true;$('msg').textContent='Processing…';
+  e.preventDefault();const button=e.target.querySelector('button');button.disabled=true;
   try{
-    const d=await call({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paymentMethod:momo?networks[$('provider').value][0]:'BANK_CARD',outcome:$('outcome').value})});
+    const d=await call({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});
     show(d);
     if(/^https?:/i.test(d.callbackUrl)){const back=new URL(d.callbackUrl);back.searchParams.set('reference',d.reference);location.href=back}
-  }catch(err){$('msg').textContent=err.message;$('submit').disabled=false}
+  }catch(err){$('msg').textContent=err.message;button.disabled=false}
 };
 call().then(show).catch(err=>{$('msg').textContent=err.message});
 </script></body></html>
