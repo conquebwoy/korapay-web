@@ -4,7 +4,12 @@
 <script>
 const API=window.KORAPAY_API;
 document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('message');m.textContent='Signing in...';
-try{const r=await fetch(API+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email.value.trim(),password:password.value})});const d=await r.json();if(!r.ok)throw new Error(d.message||'Unable to sign in');sessionStorage.setItem('korapay_token',d.token);sessionStorage.setItem('korapay_user',JSON.stringify(d.user));location.href='dashboard.html';}catch(err){m.textContent=err.message||'Connection failed. Check that the API is running.';}});
+try{const r=await fetch(API+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email.value.trim(),password:password.value})});const d=await r.json();if(!r.ok)throw new Error(d.message||'Unable to sign in');sessionStorage.setItem('korapay_token',d.token);sessionStorage.setItem('korapay_user',JSON.stringify(d.user));const role=String(d.user?.role||'').toUpperCase();
+if(role==='ADMIN'){
+  location.href='admin.html';
+}else{
+  location.href='dashboard.html';
+}}catch(err){m.textContent=err.message||'Connection failed. Check that the API is running.';}});
 </script><script>
 // Show or hide the password
 document.getElementById('togglePassword').addEventListener('click',function(){

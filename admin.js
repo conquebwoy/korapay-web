@@ -1,7 +1,7 @@
 (() => {
 const API=window.KORAPAY_API, token=sessionStorage.getItem('korapay_token');
 let adminUser=null;try{adminUser=JSON.parse(sessionStorage.getItem('korapay_user')||'null')}catch{}
-if(!token||!adminUser||adminUser.role!=='ADMIN'){location.replace('admin-login.html');return;}
+if(!token||!adminUser||adminUser.role!=='ADMIN'){location.replace('login.html');return;}
 const headers={'Authorization':`Bearer ${token}`,'Content-Type':'application/json'};
 const $=id=>document.getElementById(id);
 const money=n=>'GHS '+Number(n||0).toLocaleString('en-GH',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -14,7 +14,7 @@ function notice(message,error=false){const n=$('adminNotice');n.textContent=mess
 async function request(path,options={}){
  const response=await fetch(API+path,{...options,headers:{...headers,...(options.headers||{})}});
  const data=await response.json().catch(()=>({}));
- if(response.status===401||response.status===403){sessionStorage.removeItem('korapay_token');sessionStorage.removeItem('korapay_user');location.replace('admin-login.html');throw new Error('Administrator session expired or access denied.');}
+ if(response.status===401||response.status===403){sessionStorage.removeItem('korapay_token');sessionStorage.removeItem('korapay_user');location.replace('login.html');throw new Error('Administrator session expired or access denied.');}
  if(!response.ok)throw new Error(data.message||'Unable to load the requested data.');
  return data;
 }
@@ -86,6 +86,6 @@ $('refreshAll').addEventListener('click',refresh);
 $('createAdminForm').addEventListener('submit',async e=>{e.preventDefault();const payload={fullName:$('newAdminName').value.trim(),email:$('newAdminEmail').value.trim(),password:$('newAdminPassword').value};try{await request('/api/admin/administrators',{method:'POST',body:JSON.stringify(payload)});e.target.reset();notice('Administrator account created. Share its credentials securely.');await Promise.all([loadAdmins(),loadAudit()]);}catch(error){notice(error.message,true);}});
 $('closeModal').addEventListener('click',()=>{$('customerModal').classList.remove('open');$('customerModal').setAttribute('aria-hidden','true');});
 $('customerModal').addEventListener('click',e=>{if(e.target===$('customerModal'))$('closeModal').click();});
-$('logoutButton').addEventListener('click',()=>{sessionStorage.removeItem('korapay_token');sessionStorage.removeItem('korapay_user');location.href='admin-login.html';});
+$('logoutButton').addEventListener('click',()=>{sessionStorage.removeItem('korapay_token');sessionStorage.removeItem('korapay_user');location.href='login.html';});
 refresh();
 })();
